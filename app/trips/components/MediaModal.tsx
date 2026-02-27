@@ -43,6 +43,7 @@ export default function MediaModal({ media, currentIndex, isOpen, onClose, proje
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
+  const [hasError, setHasError] = useState(false)
 
   const currentMedia = media[activeIndex]
   const isVideo = currentMedia?.type === "video"
@@ -55,6 +56,8 @@ export default function MediaModal({ media, currentIndex, isOpen, onClose, proje
     setZoom(1)
     setPosition({ x: 0, y: 0 })
     setIsPlaying(false)
+    setHasError(false)
+    setIsLoading(true)
   }, [currentIndex, isOpen])
 
   // Calculate initial zoom for small images
@@ -417,6 +420,10 @@ export default function MediaModal({ media, currentIndex, isOpen, onClose, proje
                 controls={false}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
+                onError={() => {
+                  setHasError(true)
+                  setIsLoading(false)
+                }}
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
                 onVolumeChange={(e) => {
@@ -429,6 +436,7 @@ export default function MediaModal({ media, currentIndex, isOpen, onClose, proje
               </video>
 
               {/* Video Controls Overlay */}
+              {!hasError && (
               <div className="absolute bottom-4 left-4 right-4 bg-black/80 rounded-lg p-3 space-y-3">
                 {/* Progress Bar */}
                 <div className="flex items-center space-x-2 text-white text-xs">
@@ -491,6 +499,17 @@ export default function MediaModal({ media, currentIndex, isOpen, onClose, proje
                   </button>
                 </div>
               </div>
+              )}
+
+              {/* Error Message */}
+              {hasError && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/80 text-white rounded-lg">
+                  <div className="text-center p-4">
+                    <p className="text-xl font-bold mb-2">{t("modal.videoUnavailable")}</p>
+                    <p className="text-sm opacity-75">{t("modal.videoCouldNotLoad")}</p>
+                  </div>
+                </div>
+              )}
             </div>
           )
         ) : (

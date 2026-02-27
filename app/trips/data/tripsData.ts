@@ -21,11 +21,11 @@ export interface Trip {
 export const tripsData: Trip[] = [
   {
     id: 1,
-    title: "Robocar TEK 1",
+    title: "Robocar TEK 2",
     descriptionKey: "trip.robocar.description",
     labels: ["Paris", "Epitech", "Robocar", "AI", "Jetson Nano"],
     media: [
-    {
+      {
         type: "image",
         src: "/screenshot/tripRobocarParis1.svg",
         alt: "Eiffel Tower",
@@ -55,8 +55,35 @@ export const tripsData: Trip[] = [
         alt: "Course Robocar TEK 2 - Paris - 4",
       }
     ],
-    dateStart: "2023-06-30",
-    dateEnd: "2023-07-01",
+    dateStart: "2025-06-30",
+    dateEnd: "2025-07-01",
+    location: "Epitech Paris, France",
+    mapUrl: "https://www.google.com/maps/place/Ecole+informatique+Paris+-+Epitech/@48.8153422,2.3628985,20z/data=!4m6!3m5!1s0x47e6717ff972ae09:0x692326b123aa4d9b!8m2!3d48.8153585!4d2.3630638!16s%2Fm%2F0j3g76j?entry=ttu&g_ep=EgoyMDI1MDgwMy4wIKXMDSoASAFQAw%3D%3D",
+  },
+  {
+    id: 2,
+    title: "Robocar TEK 3",
+    descriptionKey: "trip.robocar2.description",
+    labels: ["Paris", "Epitech", "Robocar", "AI", "Jetson Nano"],
+    media: [
+      {
+        type: "image",
+        src: "/screenshot/tripRobocar2Paris1.jfif",
+        alt: "Photo avec Gildas + Equipe Robocar Nantes + Réunion",
+      },
+      {
+        type: "image",
+        src: "/screenshot/tripRobocar2Paris2.jfif",
+        alt: "Photo Équipe Nantes avec Mathis",
+      },
+      {
+        type: "image",
+        src: "/screenshot/tripRobocar2Paris3.jfif",
+        alt: "Photo Équipe Nantes",
+      },
+    ],
+    dateStart: "2026-02-09",
+    dateEnd: "2026-02-09",
     location: "Epitech Paris, France",
     mapUrl: "https://www.google.com/maps/place/Ecole+informatique+Paris+-+Epitech/@48.8153422,2.3628985,20z/data=!4m6!3m5!1s0x47e6717ff972ae09:0x692326b123aa4d9b!8m2!3d48.8153585!4d2.3630638!16s%2Fm%2F0j3g76j?entry=ttu&g_ep=EgoyMDI1MDgwMy4wIKXMDSoASAFQAw%3D%3D",
   }

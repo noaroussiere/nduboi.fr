@@ -24,6 +24,9 @@ const translations = {
     "nav.trips-href": "/trips",
     "nav.contact-href": "#contact",
     "nav.back": "Retour",
+    "modal.videoNotSupported": "Vidéo non supportée",
+    "modal.videoUnavailable": "Vidéo non disponible",
+    "modal.videoCouldNotLoad": "Le fichier vidéo n'a pas pu être chargé.",
 
     // Hero Section
     "hero.title": "Salut, je suis",
@@ -299,7 +302,9 @@ const translations = {
 
     "trip.robocar.description":
       "Un projet de voiture autonome utilisant des technologies avancées d’IA et de vision par ordinateur Pour ce voyage, je suis parti le dimanche de la gare de Nantes vers la gare Paris-Montparnasse. À la suite de ce trajet, j’ai pris le métro jusqu’à la chambre d’hôtel, et j’ai profité d’être à Paris pour faire un petit footing afin de découvrir la ville et de me rendre à la Tour Eiffel.Le lendemain, réveil aux aurores : nous étions attendus à 7 h sur le campus d’Epitech Paris. Nous nous sommes ensuite rendus au circuit de l’UTAC de Montlhéry, où nous avons visité le site et assisté à une présentation d’un concours organisé par l’UTAC. Nous avons également eu la chance de faire quelques tours dans l’anneau de vitesse.De retour à Epitech Paris, nous avons attaqué la dernière partie du projet Robocar. Nous avons passé une nuit blanche à travailler sur le projet et avons pu le présenter le lendemain matin. Nous sommes ensuite rentrés dans l’après-midi.",
-  },
+    "trip.robocar2.description":
+      "Le projet de voiture autonome a pris une nouvelle tournure. Nous devions innover sur la voiture autonome de demain, et nous avions un cahier des charges assez précis en vue d'un challenge UTAC. Nous avons travaillé sur un besoin qui est de plus en plus recherché : le parking autonome. Nous avons réalisé une intelligence artificielle capable de localiser des places de parking disponibles. À la suite de cela, nous avons rendu possible le déplacement de la voiture directement dans cette place. Le projet s’appelle Parkme. Nous étions une équipe de 3 personnes à travailler sur le projet : Noa Roussière, Paul-Antoine Salmon ainsi qu'Alban Rousée, en lien avec Epitech Nantes. Nous remercions aussi Tom Klein et Mathis Onillon de nous avoir accompagnés."
+    },
   en: {
     // Navigation
     "nav.about": "About",
@@ -311,6 +316,9 @@ const translations = {
     "nav.trips-href": "/trips",
     "nav.contact-href": "#contact",
     "nav.back": "Back",
+    "modal.videoNotSupported": "Video not supported",
+    "modal.videoUnavailable": "Video unavailable",
+    "modal.videoCouldNotLoad": "The video file could not be loaded.",
 
     // Hero Section
     "hero.title": "Hi, I'm",
@@ -587,6 +595,8 @@ const translations = {
 
     "trip.robocar.description":
       "A self-driving car project using advanced AI and computer vision technologies. For this trip, I left on Sunday from Nantes train station to Paris Montparnasse station. After the train ride, I took the metro to the hotel room and took advantage of being in Paris to go for a short run to explore the city and visit the Eiffel Tower... The next day, we woke up at dawn — we were expected at 7 AM on the Epitech Paris campus. We were heading to the UTAC circuit in Montlhéry, where we visited the site and attended a presentation about a competition organized by UTAC. We also had the chance to do a few laps around the high-speed ring. We then returned to Epitech Paris and got to work on finishing the Robocar project. We pulled an all-nighter to work on it and were able to present the project the following morning. We headed back home in the afternoon.",
+    "trip.robocar2.description":
+      "The autonomous car project has taken a new turn. We had to innovate on the autonomous car of tomorrow, and we had a fairly specific set of specifications in preparation for a UTAC challenge. We worked on a need that is increasingly sought after: autonomous parking. We developed an artificial intelligence capable of locating available parking spaces. Following this, we enabled the car to navigate directly into the spot. The project is called Parkme. We were a team of 3 people working on the project: Noa Roussière, Paul-Antoine Salmon, and Alban Rousée, in association with Epitech Nantes. We would also like to thank Tom Klein and Mathis Onillon for their support and guidance." 
   },
 }
 
