@@ -33,7 +33,7 @@ export const projectsData: Project[] = [
     media: [
       {
         type: "gif",
-        src: "https://github.com/user-attachments/assets/ec303458-5a56-49c2-8f04-187c1c55788d",
+        src: "https://github-production-user-asset-6210df.s3.amazonaws.com/63715705/540295467-ec303458-5a56-49c2-8f04-187c1c55788d.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20260227%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260227T110722Z&X-Amz-Expires=300&X-Amz-Signature=c797968f6b0b3512684a6e466a971e5c7e13ec82b90eb46c85db53c1b67a6920&X-Amz-SignedHeaders=host",
         alt: "BashMe main interface",
       }
     ],
