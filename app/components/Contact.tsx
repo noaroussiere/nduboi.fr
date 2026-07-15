@@ -8,11 +8,14 @@ export default function Contact() {
   return (
     <section id="contact" className="scroll-mt-32">
       <div className="mb-12">
-        <h2 className="text-4xl font-bold tracking-tight text-foreground mb-4">
+        <span className="eyebrow mb-4">
+          04<span className="h-px w-8 bg-border" />CONTACT
+        </span>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
           {t("contact.stayConnected")}
         </h2>
-        <p className="text-muted-foreground text-lg max-w-2xl">
-          {t("contact.collaborationText") || "Let's work together."}
+        <p className="text-muted-foreground text-lg max-w-2xl text-pretty">
+          {t("contact.collaborationText")}
         </p>
       </div>
 
@@ -25,13 +28,13 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="bento-card p-8 flex flex-col items-center justify-center group bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white transition-all shadow-md hover:shadow-lg hover:shadow-blue-500/20 border border-blue-500/20"
+          className="bento-card p-8 flex flex-col items-center justify-center group bg-brand text-brand-foreground transition-all shadow-md hover:shadow-lg hover:shadow-brand/25 border border-brand"
         >
-          <div className="bg-white/20 p-4 rounded-full mb-4 text-white group-hover:scale-110 transition-transform">
+          <div className="bg-brand-foreground/20 p-4 rounded-full mb-4 group-hover:scale-110 transition-transform">
             <FaDownload size={28} />
           </div>
-          <span className="text-2xl font-bold mb-1 text-center text-white">{t("contact.downloadCV")}</span>
-          <span className="text-xs font-medium opacity-80 uppercase tracking-widest text-white/90">PDF Format</span>
+          <span className="text-2xl font-bold mb-1 text-center">{t("contact.downloadCV")}</span>
+          <span className="text-xs font-medium opacity-80 uppercase tracking-widest">PDF Format</span>
         </motion.a>
 
         {/* Email Card */}
@@ -41,10 +44,10 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bento-card p-8 flex flex-col items-center justify-center group"
+          className="bento-card p-8 flex flex-col items-center justify-center group hover:border-brand"
         >
-          <div className="bg-black/5 p-4 rounded-full mb-4 group-hover:bg-black/10 transition-colors">
-            <FaEnvelope size={28} className="text-foreground" />
+          <div className="bg-muted p-4 rounded-full mb-4 group-hover:bg-accent group-hover:text-brand transition-colors">
+            <FaEnvelope size={28} className="text-foreground group-hover:text-brand transition-colors" />
           </div>
           <span className="text-xl font-bold text-foreground mb-1">{t("contact.email")}</span>
           <span className="text-sm font-medium text-muted-foreground text-center">noa.roussiere@epitech.eu</span>
@@ -57,7 +60,7 @@ export default function Contact() {
           {
             icon: FaGithub,
             label: "GitHub",
-            url: "https://github.com/nduboi",
+            url: "https://github.com/noaroussiere",
           },
           {
             icon: FaLinkedin,
@@ -74,9 +77,9 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 + (index * 0.1) }}
-            className="bento-card p-6 flex items-center justify-center gap-4 group hover:bg-black/5"
+            className="bento-card p-6 flex items-center justify-center gap-4 group hover:border-brand"
           >
-            <social.icon size={24} className="text-foreground group-hover:scale-110 transition-transform" />
+            <social.icon size={24} className="text-foreground group-hover:text-brand group-hover:scale-110 transition-all" />
             <span className="text-foreground font-bold text-base">{social.label}</span>
           </motion.a>
         ))}

@@ -31,6 +31,9 @@ const translations = {
     // Hero Section
     "hero.title": "Salut, je suis",
     "hero.subtitle": "Étudiant à Epitech & Développeur",
+    // "hero.available": "Disponible pour un stage",
+    "hero.available": "Acctuellement en stage chez Thales",
+    "hero.role": "Développeur logiciel & systèmes",
     "hero.description": "Je suis actuellement étudiant à Epitech, spécialisé en développement informatique. En dehors de mes études, j'aime la natation, la course à pied, la plongée sous-marine et explorer l'univers spatial.",
     "hero.description1": "Je suis actuellement étudiant à Epitech, spécialisé en développement informatique.",
     "hero.description2":
@@ -340,6 +343,9 @@ const translations = {
     // Hero Section
     "hero.title": "Hi, I'm",
     "hero.subtitle": "Epitech Student & Developer",
+    // "hero.available": "Available for an internship",
+    "hero.available": "Currently in an internship at Thales",
+    "hero.role": "Software & systems developer",
     "hero.description": "I'm currently a student at Epitech, specializing in computer development. Outside my studies, I enjoy swimming, running, scuba diving, and exploring the space world.",
     "hero.description1": "I'm currently a student at Epitech, specializing in computer development.",
     "hero.description2": "Outside my studies, I enjoy swimming, running, scuba diving, and exploring the space world.",

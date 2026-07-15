@@ -29,15 +29,18 @@ export default function Projects() {
     <section id="projects" className="scroll-mt-32">
       <div className="flex justify-between items-end mb-12">
         <div>
-          <h2 className="text-4xl font-bold tracking-tight text-foreground mb-4">
+          <span className="eyebrow mb-4">
+            01<span className="h-px w-8 bg-border" />WORK
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
             {t("projects.title")}
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl">
-            {t("projects.subtitle") || "A selection of my recent works and technical explorations."}
+          <p className="text-muted-foreground text-lg max-w-2xl text-pretty">
+            {t("projects.subtitle")}
           </p>
         </div>
-        <Link href="/projects" className="hidden sm:flex items-center gap-2 text-sm font-semibold text-foreground hover:opacity-70 transition-opacity">
-          {t("projects.viewAll")} <FaArrowRight />
+        <Link href="/projects" className="hidden sm:flex items-center gap-2 text-sm font-semibold text-foreground hover:text-brand transition-colors group/link">
+          {t("projects.viewAll")} <FaArrowRight className="group-hover/link:translate-x-1 transition-transform" />
         </Link>
       </div>
 

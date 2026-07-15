@@ -229,11 +229,14 @@ export default function Skills() {
   return (
     <section id="skills" className="scroll-mt-32">
       <div className="mb-12">
-        <h2 className="text-4xl font-bold tracking-tight text-foreground mb-4">
+        <span className="eyebrow mb-4">
+          02<span className="h-px w-8 bg-border" />STACK
+        </span>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
           {t("contact.skills")}
         </h2>
-        <p className="text-muted-foreground text-lg max-w-2xl">
-          {t("skills.subtitle") || "The tools, languages, and frameworks I use to build."}
+        <p className="text-muted-foreground text-lg max-w-2xl text-pretty">
+          {t("skills.subtitle")}
         </p>
       </div>
 
