@@ -85,61 +85,63 @@ export default function TripDetails({ trip }: TripDetailsProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700"
+        className="blue-glass rounded-3xl overflow-hidden border border-border/50"
       >
         {/* Header */}
-        <div className="p-4 sm:p-6 lg:p-8 border-b border-gray-200 dark:border-gray-700">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+        <div className="p-6 sm:p-8 lg:p-10 border-b border-border/40">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
             <div className="flex flex-col sm:flex-row sm:items-center mb-4 sm:mb-0">
-              <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2 sm:mb-0 sm:mr-4">
+              <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-2 sm:mb-0 sm:mr-4">
                 {trip.title}
               </h1>
               <div className="flex items-center space-x-3">
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
               {trip.mapUrl && (
                 <motion.a
                   href={trip.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm sm:text-base shadow-sm"
+                  className="flex items-center justify-center px-5 py-2.5 bg-primary text-primary-foreground rounded-xl shadow-lg shadow-primary/30 transition-all group"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
-                  <SiGooglemaps className="mr-2" />
-                  Google Maps
+                  <SiGooglemaps className="mr-2 group-hover:scale-110 transition-transform" />
+                  <span className="font-semibold">Google Maps</span>
                 </motion.a>
               )}
             </div>
           </div>
 
           {/* Technologies */}
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex flex-wrap gap-2 mb-6">
             {trip.labels.map((tech, index) => (
               <span
                 key={index}
-                className="bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm"
+                className="bg-primary/10 text-primary border border-primary/20 px-3 py-1.5 rounded-xl text-xs font-semibold"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             {t(trip.descriptionKey)}
           </p>
           
           {/* Trip Information */}
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {trip.location && (
-              <div className="flex items-center space-x-2">
-                <IoLocationSharp className="text-yellow-500 text-sm" />
-                <span className="text-gray-700 dark:text-gray-300 text-sm">{trip.location}</span>
+              <div className="flex items-center bg-background/50 px-4 py-2 rounded-xl border border-border/40 w-fit">
+                <IoLocationSharp className="text-primary text-lg mr-2" />
+                <span className="text-foreground font-medium">{trip.location}</span>
               </div>
             )}
             {(trip.dateStart || trip.dateEnd) && (
-              <div className="flex items-center space-x-2">
-                <CiCalendarDate className="text-yellow-500 text-md" />
-                <span className="text-gray-700 dark:text-gray-300 text-sm">
+              <div className="flex items-center bg-background/50 px-4 py-2 rounded-xl border border-border/40 w-fit">
+                <CiCalendarDate className="text-blue-500 text-xl mr-2" />
+                <span className="text-foreground font-medium">
                   {trip.dateStart && trip.dateEnd 
                     ? `${trip.dateStart} - ${trip.dateEnd}`
                     : trip.dateStart || trip.dateEnd
@@ -151,11 +153,11 @@ export default function TripDetails({ trip }: TripDetailsProps) {
         </div>
 
         {/* Media with horizontal scroll and zoom functionality */}
-        <div className="p-4 sm:p-6 lg:p-8 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-gray-800 dark:text-gray-200">
+        <div className="p-6 sm:p-8 lg:p-10 border-b border-border/40">
+          <h2 className="text-xl sm:text-2xl font-bold mb-6 text-foreground">
             {t("trip.overview")}
           </h2>
-          <div className="overflow-x-auto pb-4">
+          <div className="overflow-x-auto pb-4 custom-scrollbar">
             <div className="flex space-x-4 min-w-max">
               {trip.media.map((mediaItem, index) => (
                 <motion.div
@@ -163,28 +165,28 @@ export default function TripDetails({ trip }: TripDetailsProps) {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}
-                  className="relative w-64 sm:w-80 lg:w-96 aspect-video rounded-xl overflow-hidden shadow-md flex-shrink-0 group cursor-pointer"
+                  className="relative w-64 sm:w-80 lg:w-96 aspect-video rounded-2xl overflow-hidden shadow-lg border border-white/10 flex-shrink-0 group cursor-pointer"
                   onClick={() => openModal(index)}
                 >
                   <Image
                     src={mediaItem.type === "video" ? mediaItem.thumbnail || mediaItem.src : mediaItem.src}
                     alt={mediaItem.alt || `${trip.title} ${mediaItem.type} ${index + 1}`}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* Media overlay */}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 dark:bg-gray-800/90 rounded-full p-3">
+                  <div className="absolute inset-0 bg-background/0 group-hover:bg-background/20 transition-colors duration-300 flex items-center justify-center">
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-background/80 backdrop-blur-sm rounded-full p-4 border border-border/50">
                       {mediaItem.type === "video" ? (
-                        <FaPlay className="text-gray-800 dark:text-gray-200" size={20} />
+                        <FaPlay className="text-foreground pl-1" size={20} />
                       ) : (
-                        <FaSearchPlus className="text-gray-800 dark:text-gray-200" size={20} />
+                        <FaSearchPlus className="text-foreground" size={20} />
                       )}
                     </div>
                   </div>
                   {/* Video indicator */}
                   {mediaItem.type === "video" && (
-                    <div className="absolute top-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-xs font-medium">
+                    <div className="absolute top-3 right-3 bg-background/80 backdrop-blur-md border border-border/50 text-foreground px-2 py-1 rounded-lg text-xs font-bold tracking-wider">
                       VIDEO
                     </div>
                   )}

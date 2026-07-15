@@ -4,22 +4,45 @@
     "projects": "Projects",
     "trips": "Trips",
     "contact": "Contact",
-    "about-href": "#about",
+    "about-href": "/#about",
     "projects-href": "/projects",
     "trips-href": "/trips",
-    "contact-href": "#contact",
+    "contact-href": "/#contact",
     "back": "Back"
   },
   "hero": {
     "title": "Hi, I'm",
+    "subtitle": "Epitech Student & Developer",
+    "description": "I'm currently a student at Epitech, specializing in computer development. Outside my studies, I enjoy swimming, running, scuba diving, and exploring the space world.",
     "description1": "I'm currently a student at Epitech, specializing in computer development.",
     "description2": "Outside my studies, I enjoy swimming, running, scuba diving, and exploring the space world."
   },
   "experience": {
-    "title": "Professional Experience"
+    "title": "Professional Experience",
+    "jobs": {
+      "vmi": {
+        "title": "Full Stack Developer",
+        "type": "Internship",
+        "period": "Sep 2025 - Present",
+        "duration": "3 months"
+      },
+      "ionis": {
+        "title": "Regional Epitech Assistant (AER)",
+        "type": "Internship",
+        "period": "Feb 2025 - Jul 2025",
+        "duration": "6 months"
+      },
+      "horanet": {
+        "title": "Intern",
+        "type": "Internship",
+        "period": "Aug 2024 - Dec 2024",
+        "duration": "5 months"
+      }
+    }
   },
   "projects": {
     "title": "My Projects",
+    "subtitle": "A selection of my recent works and technical explorations.",
     "viewAll": "See all my projects",
     "myProjects": "My Projects",
     "myTrips": "My Trips",
@@ -283,5 +306,8 @@
   "theme": {
     "switchToLight": "Switch to Light Mode",
     "switchToDark": "Switch to Dark Mode"
+  },
+  "skills": {
+    "subtitle": "The tools, languages, and frameworks I use to build."
   }
 }

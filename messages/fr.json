@@ -4,22 +4,45 @@
     "projects": "Projets",
     "trips": "Voyages",
     "contact": "Contact",
-    "about-href": "#about",
+    "about-href": "/#about",
     "projects-href": "/projects",
     "trips-href": "/trips",
-    "contact-href": "#contact",
+    "contact-href": "/#contact",
     "back": "Retour"
   },
   "hero": {
     "title": "Salut, je suis",
+    "subtitle": "Étudiant à Epitech & Développeur",
+    "description": "Je suis actuellement étudiant à Epitech, spécialisé en développement informatique. En dehors de mes études, j'aime la natation, la course à pied, la plongée sous-marine et explorer l'univers spatial.",
     "description1": "Je suis actuellement étudiant à Epitech, spécialisé en développement informatique.",
     "description2": "En dehors de mes études, j'aime la natation, la course à pied, la plongée sous-marine et explorer l'univers spatial."
   },
   "experience": {
-    "title": "Expérience Professionnelle"
+    "title": "Expérience Professionnelle",
+    "jobs": {
+      "vmi": {
+        "title": "Développeur Full Stack",
+        "type": "Stage",
+        "period": "Sept 2025 - Présent",
+        "duration": "3 mois"
+      },
+      "ionis": {
+        "title": "Assistant Epitech Régional (AER)",
+        "type": "Stage",
+        "period": "Fév 2025 - Juil 2025",
+        "duration": "6 mois"
+      },
+      "horanet": {
+        "title": "Stagiaire",
+        "type": "Stage",
+        "period": "Août 2024 - Déc 2024",
+        "duration": "5 mois"
+      }
+    }
   },
   "projects": {
     "title": "Mes Projets",
+    "subtitle": "Une sélection de mes travaux récents et explorations techniques.",
     "viewAll": "Voir tous mes projets",
     "myProjects": "Mes Projets",
     "myTrips": "Mes Voyages",
@@ -281,5 +304,8 @@
   "theme": {
     "switchToLight": "Passer en mode clair",
     "switchToDark": "Passer en mode sombre"
+  },
+  "skills": {
+    "subtitle": "Les outils, langages et frameworks que j'utilise pour concevoir mes projets."
   }
 }
