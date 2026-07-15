@@ -4,27 +4,64 @@
 
 @layer base {
   :root {
-    /* Sophisticated Warm Cream & Navy / Emerald palette */
-    --background: 35 30% 98%; /* Warm Alabaster/Cream */
-    --foreground: 222 47% 11%; /* Deep Slate/Navy */
+    /* Warm editorial light theme with a confident cobalt accent */
+    --background: 40 33% 97%; /* Warm alabaster */
+    --foreground: 220 39% 11%; /* Deep slate/navy */
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 220 39% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 222 47% 11%; /* Navy Primary */
-    --primary-foreground: 35 30% 98%;
-    --secondary: 162 70% 30%; /* Emerald/Teal Accent */
+    --popover-foreground: 220 39% 11%;
+    --primary: 220 39% 11%; /* Near-black navy */
+    --primary-foreground: 40 33% 97%;
+    --secondary: 212 92% 45%; /* Cobalt accent */
     --secondary-foreground: 0 0% 100%;
-    --muted: 35 15% 94%; /* Soft muted warm cream */
-    --muted-foreground: 222 15% 45%; /* Legible slate gray */
-    --accent: 162 70% 95%; /* Light teal tint */
-    --accent-foreground: 162 70% 25%;
+    --muted: 40 16% 93%;
+    --muted-foreground: 220 12% 40%;
+    --accent: 212 92% 96%; /* Light cobalt tint */
+    --accent-foreground: 212 92% 32%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 35 15% 88%; /* warm border */
-    --input: 35 15% 88%;
-    --ring: 162 70% 30%;
+    --border: 40 14% 87%;
+    --input: 40 14% 87%;
+    --ring: 212 92% 45%;
+
+    /* Brand accent (used across highlights) */
+    --brand: 212 92% 45%;
+    --brand-foreground: 0 0% 100%;
+
+    /* Decorative dot grid color */
+    --dot: 220 39% 11%;
+    --dot-opacity: 0.05;
+
     --radius: 1rem;
+  }
+
+  .dark {
+    --background: 222 40% 6%; /* Near-black navy */
+    --foreground: 210 30% 96%;
+    --card: 222 33% 9%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 33% 9%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 210 30% 96%; /* Light on dark */
+    --primary-foreground: 222 40% 6%;
+    --secondary: 212 95% 62%;
+    --secondary-foreground: 222 40% 6%;
+    --muted: 222 25% 14%;
+    --muted-foreground: 215 18% 64%;
+    --accent: 212 55% 16%;
+    --accent-foreground: 212 95% 82%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 22% 16%;
+    --input: 222 22% 16%;
+    --ring: 212 95% 62%;
+
+    --brand: 212 95% 64%;
+    --brand-foreground: 222 40% 6%;
+
+    --dot: 210 40% 80%;
+    --dot-opacity: 0.05;
   }
 }
 
@@ -32,11 +69,18 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-background text-foreground antialiased selection:bg-foreground selection:text-background;
     font-feature-settings: "rlig" 1, "calt" 1;
-    /* Subtle dot pattern for depth */
-    background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,0.05) 1px, transparent 0);
+    /* Subtle dot pattern for depth, theme-aware */
+    background-image: radial-gradient(
+      circle at 2px 2px,
+      hsl(var(--dot) / var(--dot-opacity)) 1px,
+      transparent 0
+    );
     background-size: 32px 32px;
   }
 }
@@ -61,16 +105,19 @@
   background: hsl(var(--muted-foreground));
 }
 
-.glass {
-  @apply bg-white/70 backdrop-blur-2xl border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
-}
+@layer components {
+  /* Frosted navigation surface, theme-aware */
+  .glass {
+    @apply bg-background/70 backdrop-blur-2xl border-b border-border shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+  }
 
-.blue-glass {
-  @apply bg-white/70 backdrop-blur-2xl border border-blue-100 shadow-[0_8px_30px_rgba(59,130,246,0.04)];
-}
+  /* Bento card system, theme-aware */
+  .bento-card {
+    @apply bg-card border border-border rounded-3xl shadow-[0_2px_10px_rgb(0,0,0,0.03)] transition-all duration-500 hover:shadow-[0_16px_40px_rgb(0,0,0,0.08)] hover:-translate-y-1;
+  }
 
-/* Bento box hover effect */
-.bento-card {
-  @apply bg-white border border-black/5 rounded-3xl shadow-[0_2px_10px_rgb(0,0,0,0.02)] transition-all duration-500 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:-translate-y-1;
+  /* Editorial eyebrow index label */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground;
+  }
 }
-

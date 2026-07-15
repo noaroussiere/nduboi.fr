@@ -2,6 +2,7 @@
 import "./globals.css"
 import { useState, useEffect } from "react"
 import { LanguageProvider } from "./contexts/LanguageContext"
+import { ThemeProvider } from "./components/ThemeProvider"
 import type { ReactNode } from "react"
 
 export default function ClientLayout({
@@ -20,6 +21,8 @@ export default function ClientLayout({
   }
 
   return (
-    <LanguageProvider>{children}</LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>{children}</LanguageProvider>
+    </ThemeProvider>
   )
 }

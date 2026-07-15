@@ -10,10 +10,9 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-background relative overflow-hidden">
       {/* Background ambient glowing colors */}
-      <div className="absolute top-[10%] left-0 w-[500px] h-[500px] bg-purple-500/[0.03] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-[35%] right-0 w-[600px] h-[600px] bg-cyan-500/[0.03] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-[60%] left-[-100px] w-[500px] h-[500px] bg-emerald-500/[0.03] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-[85%] right-[-100px] w-[500px] h-[500px] bg-amber-500/[0.03] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-[8%] left-[-120px] w-[500px] h-[500px] bg-brand/[0.05] rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-[42%] right-[-120px] w-[600px] h-[600px] bg-brand/[0.04] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-[78%] left-[-100px] w-[500px] h-[500px] bg-emerald-500/[0.04] rounded-full blur-[150px] pointer-events-none" />
 
       <Header />
       <Hero />

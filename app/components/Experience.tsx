@@ -18,15 +18,18 @@ export default function Experience() {
   return (
     <section id="experience" className="scroll-mt-32">
       <div className="mb-12">
-        <h2 className="text-4xl font-bold tracking-tight text-foreground mb-4">
+        <span className="eyebrow mb-4">
+          03<span className="h-px w-8 bg-border" />PATH
+        </span>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
           {t("experience.title")}
         </h2>
-        <p className="text-muted-foreground text-lg max-w-2xl">
-          {t("experience.subtitle") || "My professional journey and previous roles."}
+        <p className="text-muted-foreground text-lg max-w-2xl text-pretty">
+          {t("experience.subtitle")}
         </p>
       </div>
 
-      <div className="space-y-6 relative before:absolute before:inset-y-0 before:left-5 md:before:left-1/2 before:-translate-x-1/2 before:w-[2px] before:bg-blue-500/25 before:shadow-[0_0_8px_rgba(59,130,246,0.15)]">
+      <div className="space-y-6 relative before:absolute before:inset-y-0 before:left-5 md:before:left-1/2 before:-translate-x-1/2 before:w-[2px] before:bg-brand/25">
         {experiences.map((exp, index) => (
           <motion.div
             key={exp.id}
@@ -37,7 +40,7 @@ export default function Experience() {
             className="relative flex items-center w-full group is-active py-4"
           >
             {/* Timeline Icon */}
-            <div className="absolute left-5 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full border-4 border-background bg-blue-50 text-blue-600 border-blue-200 shrink-0 z-10 transition-all duration-300 group-hover:scale-110 group-hover:bg-blue-100 group-hover:shadow-[0_0_12px_rgba(59,130,246,0.3)]">
+            <div className="absolute left-5 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full border-4 border-background bg-accent text-brand shrink-0 z-10 transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_14px_hsl(var(--brand)/0.35)]">
               <FaBriefcase size={14} />
             </div>
             
