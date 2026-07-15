@@ -4,12 +4,32 @@ import ProjectHeader from "./components/ProjectHeader"
 import Footer from "../components/Footer"
 import ProjectSidebar from "./components/ProjectSidebar"
 import ProjectDetails from "./components/ProjectDetails"
-import { projectsData } from "./data/projectsData"
+import { getProjects } from "@/lib/services/projectService"
+import { Project } from "./data/projectsData"
 import { useLanguage } from "../contexts/LanguageContext"
 
 export default function ProjectsPage() {
-  const [selectedProject, setSelectedProject] = useState(projectsData[0])
+  const [projects, setProjects] = useState<Project[]>([])
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const { t } = useLanguage()
+
+  useEffect(() => {
+    getProjects().then((data) => {
+      setProjects(data)
+      const params = new URLSearchParams(window.location.search)
+      const idParam = params.get("id")
+      if (idParam) {
+        const found = data.find((p) => p.id === parseInt(idParam, 10))
+        if (found) {
+          setSelectedProject(found)
+          return
+        }
+      }
+      if (data.length > 0) {
+        setSelectedProject(data[0])
+      }
+    })
+  }, [])
 
   // S'assurer que le scroll fonctionne
   useEffect(() => {
@@ -19,10 +39,8 @@ export default function ProjectsPage() {
       document.body.style.height = "auto"
     }
 
-    // Forcer immédiatement
     forceScrollEnabled()
 
-    // Vérifier périodiquement et corriger si nécessaire
     const interval = setInterval(() => {
       if (document.body.style.overflow === 'hidden') {
         forceScrollEnabled()
@@ -35,18 +53,31 @@ export default function ProjectsPage() {
     }
   }, [])
 
+  if (!selectedProject) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    )
+  }
+
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div className="min-h-screen bg-background">
       <ProjectHeader />
-      <main className="pt-20">
-        <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-8">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 sm:mb-8 text-center text-gray-800 dark:text-gray-200">
+      <main className="pt-24 pb-12 relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-500/[0.03] rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/3 w-[500px] h-[500px] bg-cyan-500/[0.03] rounded-full blur-[140px] pointer-events-none" />
+
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-10 text-center text-foreground tracking-tight">
             {t("projects.myProjects")}
           </h1>
-          <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-8">
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
             <div className="lg:w-1/4">
               <ProjectSidebar
-                projects={projectsData}
+                projects={projects}
                 selectedProject={selectedProject}
                 onSelectProject={setSelectedProject}
               />
@@ -61,3 +92,4 @@ export default function ProjectsPage() {
     </div>
   )
 }
+

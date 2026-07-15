@@ -16,6 +16,7 @@ import Image from "next/image"
 import { useLanguage } from "../../contexts/LanguageContext"
 import LiveStatusIndicator from "./LiveStatusIndicator"
 import MediaModal from "./MediaModal"
+import { getTechColor } from "@/lib/utils"
 
 interface ProjectDetailsProps {
   project: Project
@@ -37,13 +38,13 @@ const getStatusColor = (status: Project["status"]) => {
 const getStatusTextColor = (status: Project["status"]) => {
   switch (status) {
     case "finished":
-      return "text-green-700 dark:text-green-300"
+      return "text-green-500"
     case "inProgress":
-      return "text-yellow-700 dark:text-yellow-300"
+      return "text-yellow-500"
     case "toImprove":
-      return "text-orange-700 dark:text-orange-300"
+      return "text-orange-500"
     default:
-      return "text-gray-700 dark:text-gray-300"
+      return "text-gray-500"
   }
 }
 
@@ -109,19 +110,19 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700"
+        className="blue-glass rounded-3xl overflow-hidden border border-border/50"
       >
         {/* Header */}
-        <div className="p-4 sm:p-6 lg:p-8 border-b border-gray-200 dark:border-gray-700">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+        <div className="p-6 sm:p-8 lg:p-10 border-b border-border/40">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
             <div className="flex flex-col sm:flex-row sm:items-center mb-4 sm:mb-0">
-              <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2 sm:mb-0 sm:mr-4">
+              <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-2 sm:mb-0 sm:mr-4">
                 {project.title}
               </h1>
               <div className="flex items-center space-x-3">
-                <div className="flex items-center">
-                  <div className={`w-3 h-3 sm:w-4 sm:h-4 rounded-full ${getStatusColor(project.status)} mr-2`}></div>
-                  <span className={`text-sm font-medium ${getStatusTextColor(project.status)}`}>
+                <div className="flex items-center bg-background/50 px-3 py-1.5 rounded-full border border-border/40">
+                  <div className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full ${getStatusColor(project.status)} mr-2 shadow-[0_0_8px_currentColor] opacity-80`}></div>
+                  <span className={`text-xs font-semibold ${getStatusTextColor(project.status)}`}>
                     {t(`status.${project.status}`)}
                   </span>
                 </div>
@@ -129,55 +130,55 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
                 {project.liveUrl && <LiveStatusIndicator url={project.liveUrl} />}
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
               <motion.a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm sm:text-base shadow-sm"
+                className="flex items-center justify-center px-5 py-2.5 bg-background border border-border hover:border-primary/50 text-foreground rounded-xl transition-all shadow-sm group"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <FaGithub className="mr-2" />
-                GitHub
+                <FaGithub className="mr-2 group-hover:text-primary transition-colors" />
+                <span className="font-semibold">GitHub</span>
               </motion.a>
               {project.liveUrl && (
                 <motion.a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center px-4 py-2 bg-yellow-500 text-gray-900 rounded-lg hover:bg-yellow-600 transition-colors text-sm sm:text-base shadow-sm"
+                  className="flex items-center justify-center px-5 py-2.5 bg-primary text-primary-foreground rounded-xl shadow-lg shadow-primary/30 transition-all group"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <FaExternalLinkAlt className="mr-2" />
-                  {t("projects.viewSite")}
+                  <FaExternalLinkAlt className="mr-2 group-hover:rotate-12 transition-transform" />
+                  <span className="font-semibold">{t("projects.viewSite")}</span>
                 </motion.a>
               )}
             </div>
           </div>
 
           {/* Technologies */}
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex flex-wrap gap-2 mb-6">
             {project.technologies.map((tech, index) => (
               <span
                 key={index}
-                className="bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm"
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold ${getTechColor(tech)}`}
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400">{t(project.longDescriptionKey)}</p>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">{t(project.longDescriptionKey)}</p>
         </div>
 
         {/* Media with horizontal scroll and zoom functionality */}
-        <div className="p-4 sm:p-6 lg:p-8 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-gray-800 dark:text-gray-200">
+        <div className="p-6 sm:p-8 lg:p-10 border-b border-border/40">
+          <h2 className="text-xl sm:text-2xl font-bold mb-6 text-foreground">
             {t("projects.overview")}
           </h2>
-          <div className="overflow-x-auto pb-4">
+          <div className="overflow-x-auto pb-4 custom-scrollbar">
             <div className="flex space-x-4 min-w-max">
               {project.media.map((mediaItem, index) => (
                 <motion.div
@@ -185,33 +186,33 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}
-                  className="relative w-64 sm:w-80 lg:w-96 aspect-video rounded-xl overflow-hidden shadow-md flex-shrink-0 group cursor-pointer"
+                  className="relative w-64 sm:w-80 lg:w-96 aspect-video rounded-2xl overflow-hidden shadow-lg border border-white/10 flex-shrink-0 group cursor-pointer"
                   onClick={() => openModal(index)}
                 >
                   <Image
                     src={mediaItem.type === "video" ? mediaItem.thumbnail || mediaItem.src : mediaItem.src ? mediaItem.src : ""}
                     alt={mediaItem.alt || `${project.title} ${mediaItem.type} ${index + 1}`}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* Media overlay */}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 dark:bg-gray-800/90 rounded-full p-3">
+                  <div className="absolute inset-0 bg-background/0 group-hover:bg-background/20 transition-colors duration-300 flex items-center justify-center">
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-background/80 backdrop-blur-sm rounded-full p-4 border border-border/50">
                       {mediaItem.type === "video" ? (
-                        <FaPlay className="text-gray-800 dark:text-gray-200" size={20} />
+                        <FaPlay className="text-foreground pl-1" size={20} />
                       ) : (
-                        <FaSearchPlus className="text-gray-800 dark:text-gray-200" size={20} />
+                        <FaSearchPlus className="text-foreground" size={20} />
                       )}
                     </div>
                   </div>
                   {/* Video/GIF indicator */}
                   {mediaItem.type === "video" && (
-                    <div className="absolute top-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-xs font-medium">
+                    <div className="absolute top-3 right-3 bg-background/80 backdrop-blur-md border border-border/50 text-foreground px-2 py-1 rounded-lg text-xs font-bold tracking-wider">
                       VIDEO
                     </div>
                   )}
                   {mediaItem.type === "gif" && (
-                    <div className="absolute top-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-xs font-medium">
+                    <div className="absolute top-3 right-3 bg-background/80 backdrop-blur-md border border-border/50 text-foreground px-2 py-1 rounded-lg text-xs font-bold tracking-wider">
                       GIF
                     </div>
                   )}
@@ -222,17 +223,19 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
         </div>
 
         {/* Features, Challenges, Learnings, Improvements - Dynamic grid */}
-        <div className={`p-4 sm:p-6 lg:p-8 ${gridClasses}`}>
+        <div className={`p-6 sm:p-8 lg:p-10 ${gridClasses}`}>
           {/* Features */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-gray-800 dark:text-gray-200 flex items-center">
-              <FaCode className="mr-2 text-yellow-500 text-base sm:text-lg" />
+            <h3 className="text-lg sm:text-xl font-bold mb-4 text-foreground flex items-center">
+              <div className="p-2 bg-yellow-500/10 rounded-lg mr-3">
+                <FaCode className="text-yellow-500 text-base" />
+              </div>
               {t("projects.features")}
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {project.featuresKey?.map((featureKey, index) => (
-                <li key={index} className="text-sm sm:text-base text-gray-600 dark:text-gray-400 flex items-start">
-                  <span className="w-2 h-2 bg-yellow-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                <li key={index} className="text-sm sm:text-base text-muted-foreground flex items-start">
+                  <span className="w-1.5 h-1.5 bg-yellow-500 rounded-full mt-2.5 mr-3 flex-shrink-0"></span>
                   {t(featureKey)}
                 </li>
               ))}
@@ -241,14 +244,16 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
 
           {/* Challenges */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-gray-800 dark:text-gray-200 flex items-center">
-              <FaMountain className="mr-2 text-red-500 text-base sm:text-lg" />
+            <h3 className="text-lg sm:text-xl font-bold mb-4 text-foreground flex items-center">
+              <div className="p-2 bg-red-500/10 rounded-lg mr-3">
+                <FaMountain className="text-red-500 text-base" />
+              </div>
               {t("projects.challenges")}
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {project.challengesKey?.map((challengeKey, index) => (
-                <li key={index} className="text-sm sm:text-base text-gray-600 dark:text-gray-400 flex items-start">
-                  <span className="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                <li key={index} className="text-sm sm:text-base text-muted-foreground flex items-start">
+                  <span className="w-1.5 h-1.5 bg-red-500 rounded-full mt-2.5 mr-3 flex-shrink-0"></span>
                   {t(challengeKey)}
                 </li>
               ))}
@@ -257,14 +262,16 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
 
           {/* Learnings */}
           <div>
-            <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-gray-800 dark:text-gray-200 flex items-center">
-              <FaLightbulb className="mr-2 text-blue-500 text-base sm:text-lg" />
+            <h3 className="text-lg sm:text-xl font-bold mb-4 text-foreground flex items-center">
+              <div className="p-2 bg-blue-500/10 rounded-lg mr-3">
+                <FaLightbulb className="text-blue-500 text-base" />
+              </div>
               {t("projects.learnings")}
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {project.learningsKey?.map((learningKey, index) => (
-                <li key={index} className="text-sm sm:text-base text-gray-600 dark:text-gray-400 flex items-start">
-                  <span className="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                <li key={index} className="text-sm sm:text-base text-muted-foreground flex items-start">
+                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2.5 mr-3 flex-shrink-0"></span>
                   {t(learningKey)}
                 </li>
               ))}
@@ -274,14 +281,16 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
           {/* Improvements - Only rendered if they exist */}
           {hasImprovements && (
             <div>
-              <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-gray-800 dark:text-gray-200 flex items-center">
-                <FaTools className="mr-2 text-orange-500 text-base sm:text-lg" />
+              <h3 className="text-lg sm:text-xl font-bold mb-4 text-foreground flex items-center">
+                <div className="p-2 bg-orange-500/10 rounded-lg mr-3">
+                  <FaTools className="text-orange-500 text-base" />
+                </div>
                 {t("projects.toImprove")}
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-3">
                 {project.improvementsKey!.map((improvementKey, index) => (
-                  <li key={index} className="text-sm sm:text-base text-gray-600 dark:text-gray-400 flex items-start">
-                    <span className="w-2 h-2 bg-orange-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                  <li key={index} className="text-sm sm:text-base text-muted-foreground flex items-start">
+                    <span className="w-1.5 h-1.5 bg-orange-500 rounded-full mt-2.5 mr-3 flex-shrink-0"></span>
                     {t(improvementKey)}
                   </li>
                 ))}

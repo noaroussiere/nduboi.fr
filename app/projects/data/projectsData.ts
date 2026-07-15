@@ -29,7 +29,7 @@ export const projectsData: Project[] = [
     descriptionKey: "project.bashme.description",
     longDescriptionKey: "project.bashme.longDescription",
     technologies: ["Go", "Bash", "Yaml", "DevOps", "Linux", "macOS", "Windows", "CLI"],
-    githubUrl: "https://github.com/nduboi/BashMe",
+    githubUrl: "https://github.com/noaroussiere/BashMe",
     media: [
       {
         type: "gif",
@@ -108,7 +108,7 @@ export const projectsData: Project[] = [
     descriptionKey: "project.myrpg.description",
     longDescriptionKey: "project.myrpg.longDescription",
     technologies: ["C", "CSFML", "Makefile", "Gaming", "Linux"],
-    githubUrl: "https://github.com/nduboi/MyRPG",
+    githubUrl: "https://github.com/noaroussiere/MyRPG",
     media: [
       {
         type: "video",
@@ -173,7 +173,7 @@ export const projectsData: Project[] = [
       "Nibbler",
       "Linux",
     ],
-    githubUrl: "https://github.com/nduboi/Arcade",
+    githubUrl: "https://github.com/noaroussiere/Arcade",
     media: [
       {
         type: "image",
@@ -228,7 +228,7 @@ export const projectsData: Project[] = [
     descriptionKey: "project.gnu_krell_monitors.description",
     longDescriptionKey: "project.gnu_krell_monitors.longDescription",
     technologies: ["C++", "SFML", "Ncurses", "OS Manager", "Linux"],
-    githubUrl: "https://github.com/nduboi/Gnu-Krell-Monitors",
+    githubUrl: "https://github.com/noaroussiere/Gnu-Krell-Monitors",
     media: [
       {
         type: "image",
@@ -268,7 +268,7 @@ export const projectsData: Project[] = [
     descriptionKey: "project.42sh.description",
     longDescriptionKey: "project.42sh.longDescription",
     technologies: ["C", "Shell Scripting", "Linux"],
-    githubUrl: "https://github.com/nduboi/42sh",
+    githubUrl: "https://github.com/noaroussiere/42sh",
     media: [
       {
         type: "image",
@@ -315,7 +315,7 @@ export const projectsData: Project[] = [
     descriptionKey: "project.weservercpp.description",
     longDescriptionKey: "project.weservercpp.longDescription",
     technologies: ["C++", "Boost", "Networking"],
-    githubUrl: "https://github.com/nduboi/WebserverCPP",
+    githubUrl: "https://github.com/noaroussiere/WebserverCPP",
     media: [
       {
         type: "image",
@@ -359,7 +359,7 @@ export const projectsData: Project[] = [
       "TypeScript",
       "Docker",
     ],
-    githubUrl: "https://github.com/nduboi/Truth-or-Dare",
+    githubUrl: "https://github.com/noaroussiere/Truth-or-Dare",
     liveUrl: "https://av.nduboi.fr",
     media: [
       {
@@ -413,7 +413,7 @@ export const projectsData: Project[] = [
     descriptionKey: "project.multichat.description",
     longDescriptionKey: "project.multichat.longDescription",
     technologies: ["NodeJS", "SocketIO", "Networking", "RTMP"],
-    githubUrl: "https://github.com/nduboi/Multichat",
+    githubUrl: "https://github.com/noaroussiere/Multichat",
     media: [
       {
         type: "image",
@@ -474,7 +474,7 @@ export const projectsData: Project[] = [
     descriptionKey: "project.nduboi.description",
     longDescriptionKey: "project.nduboi.longDescription",
     technologies: ["React", "TypeScript", "TailwindCSS", "NextJS"],
-    githubUrl: "https://github.com/nduboi/nduboi.fr",
+    githubUrl: "https://github.com/noaroussiere/nduboi.fr",
     liveUrl: "https://nduboi.fr",
     media: [
       {

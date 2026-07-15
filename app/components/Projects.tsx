@@ -1,138 +1,93 @@
 "use client"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { FaGithub, FaExternalLinkAlt, FaArrowRight } from "react-icons/fa"
+import { FaArrowRight } from "react-icons/fa"
 import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
 import { useLanguage } from "../contexts/LanguageContext"
+import { getProjects } from "@/lib/services/projectService"
+import { Project } from "../projects/data/projectsData"
+import { getTechColor } from "@/lib/utils"
 
-const projects = [
-  {
-    id: 1,
-    title: "BashMe",
-    descriptionKey: "project.bashme.description",
-    url: "https://github.com/nduboi/BashMe",
-    tech: ["Go", "Shell", "VHS", "CLI", "Linux", "macOS", "Windows", "package-manager"],
-  },
-  {
-    id: 2,
-    title: "Rtype",
-    descriptionKey: "project.rtype.description",
-    url: "https://github.com/My-Epitech-Organisation/Rtype",
-    tech: [
-      "C++",
-      "Dynamic Library",
-      "CMAKE",
-      "SFML",
-      "Network",
-      "Multiplayer",
-      "Game Development",
-      "ECS",
-    ],
-  }
+const projectGlows = [
+  "hover:shadow-[0_20px_40px_rgba(234,179,8,0.12)] hover:border-yellow-500/30 dark:hover:shadow-[0_20px_40px_rgba(234,179,8,0.2)]", // amber
+  "hover:shadow-[0_20px_40px_rgba(99,102,241,0.12)] hover:border-indigo-500/30 dark:hover:shadow-[0_20px_40px_rgba(99,102,241,0.2)]", // indigo
+  "hover:shadow-[0_20px_40px_rgba(16,185,129,0.12)] hover:border-emerald-500/30 dark:hover:shadow-[0_20px_40px_rgba(16,185,129,0.2)]", // emerald
+  "hover:shadow-[0_20px_40px_rgba(14,165,233,0.12)] hover:border-sky-500/30 dark:hover:shadow-[0_20px_40px_rgba(14,165,233,0.2)]", // sky
 ]
-
-function TechScrollContainer({ tech }: { tech: string[] }) {
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const [hasOverflow, setHasOverflow] = useState(false)
-
-  useEffect(() => {
-    const checkOverflow = () => {
-      if (scrollRef.current) {
-        const { scrollWidth, clientWidth } = scrollRef.current
-        setHasOverflow(scrollWidth > clientWidth)
-      }
-    }
-
-    checkOverflow()
-    window.addEventListener("resize", checkOverflow)
-    return () => window.removeEventListener("resize", checkOverflow)
-  }, [tech])
-
-  return (
-    <div className={`scroll-fade ${hasOverflow ? "has-overflow" : ""}`}>
-      <div ref={scrollRef} className="overflow-x-auto custom-scrollbar pb-4" style={{ scrollbarGutter: "stable" }}>
-        <div className="flex gap-2 min-w-max pr-5">
-          {tech.map((techItem, index) => (
-            <span
-              key={index}
-              className="bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 px-2 py-1 rounded-xl text-sm whitespace-nowrap flex-shrink-0"
-            >
-              {techItem}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export default function Projects() {
   const { t } = useLanguage()
+  const [projects, setProjects] = useState<Project[]>([])
+
+  useEffect(() => {
+    getProjects().then(setProjects)
+  }, [])
+
+  const displayedProjects: Project[] = projects.slice(0, 4)
 
   return (
-    <section id="projects" className="py-20 bg-gray-200 dark:bg-gray-800">
-      <div className="container mx-auto px-6">
-        <h2 className="text-4xl font-bold mb-12 text-center text-gray-800 dark:text-gray-200">{t("projects.title")}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white dark:bg-gray-700 rounded-xl shadow-lg border border-gray-200 dark:border-gray-600 flex flex-col hover:shadow-xl transition-shadow duration-300"
-            >
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-2xl font-semibold mb-2 text-gray-800 dark:text-gray-200">{project.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4 flex-grow">{t(project.descriptionKey)}</p>
+    <section id="projects" className="scroll-mt-32">
+      <div className="flex justify-between items-end mb-12">
+        <div>
+          <span className="eyebrow mb-4">
+            01<span className="h-px w-8 bg-border" />WORK
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
+            {t("projects.title")}
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl text-pretty">
+            {t("projects.subtitle")}
+          </p>
+        </div>
+        <Link href="/projects" className="hidden sm:flex items-center gap-2 text-sm font-semibold text-foreground hover:text-brand transition-colors group/link">
+          {t("projects.viewAll")} <FaArrowRight className="group-hover/link:translate-x-1 transition-transform" />
+        </Link>
+      </div>
 
-                {/* Technologies avec scroll horizontal personnalisé */}
-                <div className="mb-6">
-                  <TechScrollContainer tech={project.tech} />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {displayedProjects.map((project: Project, index: number) => (
+          <motion.div
+            key={project.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+          >
+            <Link href={`/projects?id=${project.id}`} className="block h-full group">
+              <div className={`bento-card p-6 h-full flex flex-col justify-between transition-all duration-500 dark:bg-card border border-black/5 dark:border-border rounded-3xl ${projectGlows[index % projectGlows.length]}`}>
+                <div>
+                  <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p className="text-muted-foreground mb-6 line-clamp-3 leading-relaxed">
+                    {t(project.descriptionKey)}
+                  </p>
                 </div>
-
-                {/* Liens en bas de la carte */}
-                <div className="flex justify-between items-center mt-auto pt-4 border-t border-gray-200 dark:border-gray-600">
-                  <motion.a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-yellow-500 hover:text-yellow-600 transition-colors flex items-center font-medium"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <FaGithub className="mr-2" />
-                    GitHub
-                  </motion.a>
-                  <motion.a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-500 hover:text-blue-600 transition-colors p-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <FaExternalLinkAlt />
-                  </motion.a>
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {project.technologies && project.technologies.slice(0, 3).map((techItem, idx) => (
+                    <span
+                      key={idx}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-md tracking-wide ${getTechColor(techItem)}`}
+                    >
+                      {techItem}
+                    </span>
+                  ))}
+                  {project.technologies && project.technologies.length > 3 && (
+                    <span className="px-3 py-1.5 bg-black/5 text-foreground dark:bg-white/5 border border-black/5 dark:border-white/5 text-xs font-semibold rounded-md tracking-wide">
+                      +{project.technologies.length - 3}
+                    </span>
+                  )}
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Call to action pour voir tous les projets */}
-        <div className="text-center">
-          <Link href="/projects">
-            <motion.button
-              className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-900 px-8 py-4 rounded-xl font-semibold text-lg hover:from-yellow-600 hover:to-yellow-700 transition-all duration-300 flex items-center mx-auto shadow-lg hover:shadow-xl"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {t("projects.viewAll")}
-              <FaArrowRight className="ml-2" />
-            </motion.button>
-          </Link>
-        </div>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+      
+      <div className="mt-10 sm:hidden flex justify-center">
+        <Link href="/projects" className="flex items-center gap-2 text-sm font-semibold text-foreground bg-black/5 px-6 py-3 rounded-full hover:bg-black/10 transition-colors">
+          {t("projects.viewAll")} <FaArrowRight />
+        </Link>
       </div>
     </section>
   )

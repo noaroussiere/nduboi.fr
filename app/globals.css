@@ -2,79 +2,122 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: 214, 219, 220;
-  --foreground: 0, 0, 0;
-  --primary: 234, 179, 8;
-  --secondary: 30, 41, 59;
+@layer base {
+  :root {
+    /* Warm editorial light theme with a confident cobalt accent */
+    --background: 40 33% 97%; /* Warm alabaster */
+    --foreground: 220 39% 11%; /* Deep slate/navy */
+    --card: 0 0% 100%;
+    --card-foreground: 220 39% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 39% 11%;
+    --primary: 220 39% 11%; /* Near-black navy */
+    --primary-foreground: 40 33% 97%;
+    --secondary: 212 92% 45%; /* Cobalt accent */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 40 16% 93%;
+    --muted-foreground: 220 12% 40%;
+    --accent: 212 92% 96%; /* Light cobalt tint */
+    --accent-foreground: 212 92% 32%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 14% 87%;
+    --input: 40 14% 87%;
+    --ring: 212 92% 45%;
+
+    /* Brand accent (used across highlights) */
+    --brand: 212 92% 45%;
+    --brand-foreground: 0 0% 100%;
+
+    /* Decorative dot grid color */
+    --dot: 220 39% 11%;
+    --dot-opacity: 0.05;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 222 40% 6%; /* Near-black navy */
+    --foreground: 210 30% 96%;
+    --card: 222 33% 9%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 33% 9%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 210 30% 96%; /* Light on dark */
+    --primary-foreground: 222 40% 6%;
+    --secondary: 212 95% 62%;
+    --secondary-foreground: 222 40% 6%;
+    --muted: 222 25% 14%;
+    --muted-foreground: 215 18% 64%;
+    --accent: 212 55% 16%;
+    --accent-foreground: 212 95% 82%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 22% 16%;
+    --input: 222 22% 16%;
+    --ring: 212 95% 62%;
+
+    --brand: 212 95% 64%;
+    --brand-foreground: 222 40% 6%;
+
+    --dot: 210 40% 80%;
+    --dot-opacity: 0.05;
+  }
 }
 
-.dark {
-  --background: 30, 41, 59;
-  --foreground: 255, 255, 255;
-  --primary: 234, 179, 8;
-  --secondary: 214, 219, 220;
-}
-
-body {
-  color: rgb(var(--foreground));
-  background: rgb(var(--background));
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-foreground selection:text-background;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Subtle dot pattern for depth, theme-aware */
+    background-image: radial-gradient(
+      circle at 2px 2px,
+      hsl(var(--dot) / var(--dot-opacity)) 1px,
+      transparent 0
+    );
+    background-size: 32px 32px;
+  }
 }
 
 /* Custom scrollbar styles */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgb(234, 179, 8) transparent;
+  scrollbar-color: hsl(var(--border)) transparent;
 }
-
 .custom-scrollbar::-webkit-scrollbar {
   height: 6px;
+  width: 6px;
 }
-
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(156, 163, 175, 0.2);
-  border-radius: 10px;
-  margin: 0 8px;
+  background: transparent;
 }
-
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, rgb(234, 179, 8), rgb(245, 158, 11));
+  background: hsl(var(--border));
   border-radius: 10px;
-  transition: all 0.3s ease;
 }
-
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(90deg, rgb(245, 158, 11), rgb(234, 179, 8));
-  transform: scaleY(1.2);
+  background: hsl(var(--muted-foreground));
 }
 
-/* Dark mode scrollbar */
-.dark .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(75, 85, 99, 0.3);
-}
+@layer components {
+  /* Frosted navigation surface, theme-aware */
+  .glass {
+    @apply bg-background/70 backdrop-blur-2xl border-b border-border shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+  }
 
-/* Fade effect for scrollable content */
-.scroll-fade {
-  position: relative;
-}
+  /* Bento card system, theme-aware */
+  .bento-card {
+    @apply bg-card border border-border rounded-3xl shadow-[0_2px_10px_rgb(0,0,0,0.03)] transition-all duration-500 hover:shadow-[0_16px_40px_rgb(0,0,0,0.08)] hover:-translate-y-1;
+  }
 
-.scroll-fade::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 20px;
-  height: 100%;
-  background: linear-gradient(to left, rgb(255, 255, 255), transparent);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.dark .scroll-fade::after {
-  background: linear-gradient(to left, rgb(55, 65, 81), transparent);
-}
-
-.scroll-fade.has-overflow::after {
-  opacity: 1;
+  /* Editorial eyebrow index label */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground;
+  }
 }

@@ -35,32 +35,32 @@ export default function TripHeader() {
   return (
     <motion.header
       className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm shadow-lg" : "bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm"
+        scrolled ? "glass shadow-md py-2 border-b border-border/50" : "bg-transparent py-4"
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <nav className="container mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <nav className="container mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center">
           <div className="flex items-center space-x-2 sm:space-x-4">
             <Link href="/">
               <motion.button
-                className="flex items-center text-gray-800 dark:text-gray-200 hover:text-yellow-500 dark:hover:text-yellow-500 transition-colors text-sm sm:text-base"
-                whileHover={{ scale: 1.05 }}
+                className="flex items-center text-foreground hover:text-primary transition-colors text-sm sm:text-base font-semibold"
+                whileHover={{ scale: 1.05, x: -2 }}
                 whileTap={{ scale: 0.95 }}
               >
                 <FaArrowLeft className="mr-1 sm:mr-2 text-sm sm:text-base" />
                 {t("nav.back")}
               </motion.button>
             </Link>
-            <div className="h-4 sm:h-6 w-px bg-gray-300 dark:bg-gray-600"></div>
+            <div className="h-4 sm:h-6 w-px bg-border"></div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <a
                 href="https://nduboi.fr"
-                className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-gray-200 hover:text-yellow-500 dark:hover:text-yellow-500 transition-colors"
+                className="text-xl sm:text-2xl font-bold text-foreground hover:text-primary transition-colors tracking-tight"
               >
-                Nduboi
+                Noa ROUSSIÈRE
               </a>
             </motion.div>
           </div>
@@ -69,29 +69,15 @@ export default function TripHeader() {
             {/* Language Toggle */}
             <motion.button
               onClick={() => setLanguage(language === "fr" ? "en" : "fr")}
-              className="flex items-center space-x-1 text-gray-800 dark:text-gray-200 hover:text-yellow-500 dark:hover:text-yellow-500 transition-colors px-2 py-1 rounded-md border border-gray-300 dark:border-gray-600"
+              className="flex items-center space-x-1 text-foreground hover:text-primary transition-colors px-3 py-1.5 rounded-full border border-border/50 bg-background/50 hover:bg-primary/10"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="text-sm font-medium">{language.toUpperCase()}</span>
+              <span className="text-sm font-bold tracking-wide">{language.toUpperCase()}</span>
               <span className="text-xs">🌐</span>
             </motion.button>
 
-            {/* Theme Toggle */}
-            <motion.button
-              onClick={() =>
-                setTheme(theme === "dark" || (theme === "system" && systemTheme === "dark") ? "light" : "dark")
-              }
-              className="text-gray-800 dark:text-gray-200 hover:text-yellow-500 dark:hover:text-yellow-500 transition-colors p-2"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {theme === "dark" || (theme === "system" && systemTheme === "dark") ? (
-                <FaSun size={18} className="sm:w-5 sm:h-5" />
-              ) : (
-                <FaMoon size={18} className="sm:w-5 sm:h-5" />
-              )}
-            </motion.button>
+
           </div>
         </div>
       </nav>
