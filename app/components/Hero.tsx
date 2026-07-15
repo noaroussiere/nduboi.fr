@@ -69,7 +69,7 @@ export default function Hero() {
 
             <div className="flex items-center gap-3">
               {[
-                { icon: FaGithub, href: "https://github.com/nduboi", label: "GitHub" },
+                { icon: FaGithub, href: "https://github.com/noaroussiere", label: "GitHub" },
                 { icon: FaLinkedin, href: "https://www.linkedin.com/in/noa-roussiere/", label: "LinkedIn" },
                 { icon: FaEnvelope, href: "mailto:noa.roussiere@epitech.eu", label: "Email" },
               ].map((social) => (

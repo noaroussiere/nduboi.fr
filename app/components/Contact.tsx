@@ -60,7 +60,7 @@ export default function Contact() {
           {
             icon: FaGithub,
             label: "GitHub",
-            url: "https://github.com/nduboi",
+            url: "https://github.com/noaroussiere",
           },
           {
             icon: FaLinkedin,
