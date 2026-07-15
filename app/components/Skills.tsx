@@ -18,7 +18,7 @@ import {
   SiAnsible,
   SiTerraform,
   SiJenkins,
-  SiCss,
+  SiCss3,
   SiHtml5,
   SiGithub,
   SiRuby,
@@ -38,7 +38,7 @@ const skillCategories = [
       { name: "TypeScript", icon: SiTypescript },
       { name: "Python", icon: SiPython },
       { name: "HTML", icon: SiHtml5 },
-      { name: "CSS", icon: SiCss },
+      { name: "CSS", icon: SiCss3 },
     ],
   },
   {
