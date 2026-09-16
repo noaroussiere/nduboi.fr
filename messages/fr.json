@@ -13,6 +13,8 @@
   "hero": {
     "title": "Salut, je suis",
     "subtitle": "Étudiant à Epitech & Développeur",
+    "available": "Actuellement en échange universitaire en Suède",
+    "role": "Développeur logiciel & systèmes",
     "description": "Je suis actuellement étudiant à Epitech, spécialisé en développement informatique. En dehors de mes études, j'aime la natation, la course à pied, la plongée sous-marine et explorer l'univers spatial.",
     "description1": "Je suis actuellement étudiant à Epitech, spécialisé en développement informatique.",
     "description2": "En dehors de mes études, j'aime la natation, la course à pied, la plongée sous-marine et explorer l'univers spatial."
@@ -39,7 +41,7 @@
         "duration": "6 mois"
       },
       "horanet": {
-        "title": "Stagiaire",
+        "title": "Développeur C++",
         "type": "Stage",
         "period": "Août 2024 - Déc 2024",
         "duration": "5 mois"
@@ -63,6 +65,9 @@
     "overview": "Aperçu du voyage",
     "robocar": {
       "description": "Un projet de voiture autonome utilisant des technologies avancées d'IA et de vision par ordinateur Pour ce voyage, je suis parti le dimanche de la gare de Nantes vers la gare Paris-Montparnasse. À la suite de ce trajet, j'ai pris le métro jusqu'à la chambre d'hôtel, et j'ai profité d'être à Paris pour faire un petit footing afin de découvrir la ville et de me rendre à la Tour Eiffel.Le lendemain, réveil aux aurores : nous étions attendus à 7 h sur le campus d'Epitech Paris. Nous nous sommes ensuite rendus au circuit de l'UTAC de Montlhéry, où nous avons visité le site et assisté à une présentation d'un concours organisé par l'UTAC. Nous avons également eu la chance de faire quelques tours dans l'anneau de vitesse.De retour à Epitech Paris, nous avons attaqué la dernière partie du projet Robocar. Nous avons passé une nuit blanche à travailler sur le projet et avons pu le présenter le lendemain matin. Nous sommes ensuite rentrés dans l'après-midi."
+    },
+    "robocar2": {
+      "description": "Le projet de voiture autonome a pris une nouvelle tournure. Nous devions innover sur la voiture autonome de demain, et nous avions un cahier des charges assez précis en vue d'un challenge UTAC. Nous avons travaillé sur un besoin qui est de plus en plus recherché : le parking autonome. Nous avons réalisé une intelligence artificielle capable de localiser des places de parking disponibles. À la suite de cela, nous avons rendu possible le déplacement de la voiture directement dans cette place. Le projet s'appelle Parkme. Nous étions une équipe de 3 personnes à travailler sur le projet : Noa Roussière, Paul-Antoine Salmon ainsi qu'Alban Rousée, en lien avec Epitech Nantes. Nous remercions aussi Tom Klein et Mathis Onillon de nous avoir accompagnés."
     }
   },
   "modal": {

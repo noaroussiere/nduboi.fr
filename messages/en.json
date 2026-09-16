@@ -13,6 +13,8 @@
   "hero": {
     "title": "Hi, I'm",
     "subtitle": "Epitech Student & Developer",
+    "available": "Currently on a university exchange in Sweeden",
+    "role": "Software & systems developer",
     "description": "I'm currently a student at Epitech, specializing in computer development. Outside my studies, I enjoy swimming, running, scuba diving, and exploring the space world.",
     "description1": "I'm currently a student at Epitech, specializing in computer development.",
     "description2": "Outside my studies, I enjoy swimming, running, scuba diving, and exploring the space world."
@@ -39,7 +41,7 @@
         "duration": "6 months"
       },
       "horanet": {
-        "title": "Intern",
+        "title": "C++ Developper",
         "type": "Internship",
         "period": "Aug 2024 - Dec 2024",
         "duration": "5 months"
@@ -60,7 +62,13 @@
     "viewSite": "View Site"
   },
   "trip": {
-    "overview": "Trip Overview"
+    "overview": "Trip Overview",
+    "robocar": {
+      "description": "A self-driving car project using advanced AI and computer vision technologies. For this trip, I left on Sunday from Nantes train station to Paris Montparnasse station. After the train ride, I took the metro to the hotel room and took advantage of being in Paris to go for a short run to explore the city and visit the Eiffel Tower... The next day, we woke up at dawn — we were expected at 7 AM on the Epitech Paris campus. We were heading to the UTAC circuit in Montlhéry, where we visited the site and attended a presentation about a competition organized by UTAC. We also had the chance to do a few laps around the high-speed ring. We then returned to Epitech Paris and got to work on finishing the Robocar project. We pulled an all-nighter to work on it and were able to present the project the following morning. We headed back home in the afternoon."
+    },
+    "robocar2": {
+      "description": "The autonomous car project has taken a new turn. We had to innovate on the autonomous car of tomorrow, and we had a fairly specific set of specifications in preparation for a UTAC challenge. We worked on a need that is increasingly sought after: autonomous parking. We developed an artificial intelligence capable of locating available parking spaces. Following this, we enabled the car to navigate directly into the spot. The project is called Parkme. We were a team of 3 people working on the project: Noa Roussière, Paul-Antoine Salmon, and Alban Rousée, in association with Epitech Nantes. We would also like to thank Tom Klein and Mathis Onillon for their support and guidance."
+    }
   },
   "modal": {
     "close": "Close",
@@ -275,11 +283,6 @@
       "learning1": "Understanding HTTP protocol",
       "learning2": "Exploring C++ networking libraries",
       "learning3": "Input/output management in C++"
-    }
-  },
-  "trip": {
-    "robocar": {
-      "description": "A self-driving car project using advanced AI and computer vision technologies. For this trip, I left on Sunday from Nantes train station to Paris Montparnasse station. After the train ride, I took the metro to the hotel room and took advantage of being in Paris to go for a short run to explore the city and visit the Eiffel Tower... The next day, we woke up at dawn — we were expected at 7 AM on the Epitech Paris campus. We were heading to the UTAC circuit in Montlhéry, where we visited the site and attended a presentation about a competition organized by UTAC. We also had the chance to do a few laps around the high-speed ring. We then returned to Epitech Paris and got to work on finishing the Robocar project. We pulled an all-nighter to work on it and were able to present the project the following morning. We headed back home in the afternoon."
     }
   },
   "contact": {
