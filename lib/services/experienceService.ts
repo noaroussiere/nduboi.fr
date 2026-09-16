@@ -63,24 +63,31 @@ export async function getExperiences(): Promise<Experience[]> {
   const staticExperiences: Experience[] = [
     {
       id: 1,
+      key: "thales",
+      company: "Thales SIX GTS",
+      location: "Cholet, France",
+      skills: ["Python", "IaC"],
+    },
+    {
+      id: 2,
       key: "vmi",
       company: "VMI Mixing Solutions",
       location: "Montaigu-Vendée, France",
       skills: ["React", "TypeScript", "Next.js"],
     },
     {
-      id: 2,
+      id: 3,
       key: "ionis",
-      company: "IONIS Education Group",
+      company: "IONIS Education Group (AER)",
       location: "Nantes, France",
       skills: ["C", "C++", "Teaching"],
     },
     {
-      id: 3,
+      id: 4,
       key: "horanet",
       company: "HORANET",
       location: "Fontenay-le-Comte, France",
-      skills: ["C", "Node.js", "Backend"],
+      skills: ["C", "Node.js", "WebView", "Backend"],
     },
   ]
 

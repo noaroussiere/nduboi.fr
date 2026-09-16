@@ -20,11 +20,17 @@
   "experience": {
     "title": "Expérience Professionnelle",
     "jobs": {
-      "vmi": {
-        "title": "Développeur Full Stack",
+      "thales": {
+        "title": "Ingénieur en développement d'outils d'aide au déploiement d'infrastructure IT",
         "type": "Stage",
-        "period": "Sept 2025 - Présent",
-        "duration": "3 mois"
+        "period": "Mars 2026 - Juillet 2026",
+        "duration": "5 mois"
+      },
+      "vmi": {
+        "title": "Développeur Full Stack & DevOps",
+        "type": "Stage",
+        "period": "Sept 2025 - Février 2026",
+        "duration": "6 mois"
       },
       "ionis": {
         "title": "Assistant Epitech Régional (AER)",
